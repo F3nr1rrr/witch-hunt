@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://fpv7f6fdjo31"]
+
+[ext_resource type="Script" uid="uid://bkkqnyllwutjr" path="res://title.gd" id="1_title"]
+[ext_resource type="Texture2D" uid="uid://nbvh36mnq410" path="res://title_screen.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://on4bt4nc5u8t" path="res://button_begin.png" id="3_b"]
+[ext_resource type="Texture2D" uid="uid://dtvep770xwfne" path="res://button_begin_pressed.png" id="4_bp"]
+[ext_resource type="Texture2D" uid="uid://issx88mk1e3i" path="res://button_begin_hover.png" id="5_bh"]
+[ext_resource type="AudioStream" uid="uid://cm4v3d84j3anp" path="res://title_theme.wav" id="6_music"]
+[ext_resource type="Script" uid="uid://b10hado0n1x7o" path="res://music_player.gd" id="7_mp"]
+
+[node name="Title" type="Control" unique_id=1849423074]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Background" type="TextureRect" parent="." unique_id=152932084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=743265548]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="BeginButton" type="TextureButton" parent="VBox" unique_id=1822155648]
+custom_minimum_size = Vector2(240, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_b")
+texture_pressed = ExtResource("4_bp")
+texture_hover = ExtResource("5_bh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="VBox" unique_id=1070768321]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="." unique_id=1078068758]
+stream = ExtResource("6_music")
+script = ExtResource("7_mp")
+target_db = 0.0

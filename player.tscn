@@ -1,56 +1,74 @@
-[gd_scene format=3 uid="uid://dqcdy6pv4eolx"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://db3ovj1qrh67y" path="res://player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://wxwm0ny5sydf" path="res://dragon_fly.png" id="2_onrkg"]
+[ext_resource type="Script" path="res://player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://dragon_fly.png" id="2_tex"]
+[ext_resource type="Script" path="res://camera.gd" id="3_cam"]
+[ext_resource type="AudioStream" path="res://fire.wav" id="4_fire"]
+[ext_resource type="AudioStream" path="res://hurt.wav" id="5_hurt"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
-atlas = ExtResource("2_onrkg")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dragon_0"]
+atlas = ExtResource("2_tex")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
-atlas = ExtResource("2_onrkg")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dragon_1"]
+atlas = ExtResource("2_tex")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
-atlas = ExtResource("2_onrkg")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dragon_2"]
+atlas = ExtResource("2_tex")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
-atlas = ExtResource("2_onrkg")
+[sub_resource type="AtlasTexture" id="AtlasTexture_dragon_3"]
+atlas = ExtResource("2_tex")
 region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_e1os3"]
+[sub_resource type="SpriteFrames" id="AtlasTexture_dragon_frames"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_i3pqv")
+"texture": SubResource("AtlasTexture_dragon_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hqtel")
+"texture": SubResource("AtlasTexture_dragon_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sweqy")
+"texture": SubResource("AtlasTexture_dragon_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2hs0m")
+"texture": SubResource("AtlasTexture_dragon_3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_e1os3"]
-radius = 55.226807
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 30.0
 
-[node name="Player" type="CharacterBody2D" unique_id=910343372]
+[node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 motion_mode = 1
-script = ExtResource("1_onrkg")
+script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1865823904]
-scale = Vector2(3.5, 3.5)
-sprite_frames = SubResource("SpriteFrames_e1os3")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("AtlasTexture_dragon_frames")
+animation = &"default"
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1406067912]
-shape = SubResource("CircleShape2D_e1os3")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+limit_top = 48
+limit_bottom = 696
+position_smoothing_enabled = true
+script = ExtResource("3_cam")
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_fire")
+volume_db = -6.0
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_hurt")
+volume_db = -4.0

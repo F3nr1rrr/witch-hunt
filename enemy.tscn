@@ -1,57 +1,67 @@
-[gd_scene format=3 uid="uid://drk26qwlir4qg"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://8cfxot3k18rj" path="res://enemy.gd" id="1_4gyqm"]
-[ext_resource type="Texture2D" uid="uid://b3y1hido7013g" path="res://witch_walk.png" id="1_7k104"]
+[ext_resource type="Script" path="res://enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://witch_walk.png" id="2_tex"]
+[ext_resource type="AudioStream" path="res://witch_death.wav" id="3_death"]
+[ext_resource type="AudioStream" path="res://zap.wav" id="4_zap"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4gyqm"]
-atlas = ExtResource("1_7k104")
+[sub_resource type="AtlasTexture" id="AtlasTexture_witch_0"]
+atlas = ExtResource("2_tex")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qi2p4"]
-atlas = ExtResource("1_7k104")
+[sub_resource type="AtlasTexture" id="AtlasTexture_witch_1"]
+atlas = ExtResource("2_tex")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iifgy"]
-atlas = ExtResource("1_7k104")
+[sub_resource type="AtlasTexture" id="AtlasTexture_witch_2"]
+atlas = ExtResource("2_tex")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
-atlas = ExtResource("1_7k104")
+[sub_resource type="AtlasTexture" id="AtlasTexture_witch_3"]
+atlas = ExtResource("2_tex")
 region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_e1os3"]
+[sub_resource type="SpriteFrames" id="AtlasTexture_witch_frames"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4gyqm")
+"texture": SubResource("AtlasTexture_witch_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qi2p4")
+"texture": SubResource("AtlasTexture_witch_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iifgy")
+"texture": SubResource("AtlasTexture_witch_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_epg4t")
+"texture": SubResource("AtlasTexture_witch_3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
 "speed": 6.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r71vu"]
-radius = 25.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 14.0
 height = 60.0
 
-[node name="enemy" type="CharacterBody2D" unique_id=784279881]
+[node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
-motion_mode = 1
-script = ExtResource("1_4gyqm")
+script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2033808092]
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_e1os3")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("AtlasTexture_witch_frames")
+animation = &"default"
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=157611754]
-shape = SubResource("CapsuleShape2D_r71vu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_death")
+volume_db = -4.0
+
+[node name="ZapSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_zap")
+volume_db = -10.0

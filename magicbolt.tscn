@@ -1,20 +1,20 @@
-[gd_scene format=3 uid="uid://bv51cmrf46a3l"]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://bcvwmy54oxola" path="res://magic_bolt.png" id="1_0f777"]
-[ext_resource type="Script" uid="uid://bwob41wvoqcyx" path="res://magicbolt.gd" id="1_q3c6n"]
+[ext_resource type="Script" path="res://magicbolt.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://magic_bolt.png" id="2_tex"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_e1os3"]
-radius = 15.033297
+[sub_resource type="CircleShape2D" id="CircleShape2D_bolt"]
+radius = 10.0
 
-[node name="magicbolt" type="Area2D" unique_id=250998504]
+[node name="MagicBolt" type="Area2D"]
 collision_layer = 0
 collision_mask = 3
-script = ExtResource("1_q3c6n")
+script = ExtResource("1_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1236855800]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("1_0f777")
+texture = ExtResource("2_tex")
 hframes = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095379995]
-shape = SubResource("CircleShape2D_e1os3")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bolt")
